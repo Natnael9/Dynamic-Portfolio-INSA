@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Portfolio</title>
+    <link rel="stylesheet" href="style.css" >
+</head>
+<body>
+    <header>
+        <div class="BarToggle1"> 
+            <img id="SidebarOpen" src="Images/menu.png" alt="menue">
+            <span>Natnael</span>
+        </div>
+        <nav>
+            <div class="BarToggle2"> 
+                <span>Natnael</span>
+                <img id="SidebarClose" src="Images/x.png" alt="close">
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="admin-login-container">
+        <div class="admin-card">
+            <h2>Admin Login</h2>
+            <form id="admin-login-form">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Sign In</button>
+            </form>
+            <p id="login-error" style="color: red; display: none; margin-top: 10px;">Invalid credentials</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h2>Natnael Ashenafi</h2>
+            <p>Biomedical Engineering Student | Software Developer | AI Enthusiast</p>
+            <p class="copyright">
+                © 2026 Natnael Ashenafi. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('login-error');
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('adminToken', data.token);
+                    window.location.href = 'index.html';
+                } else {
+                    errorMsg.style.display = 'block';
+                }
+            } catch (err) {
+                console.error(err);
+                errorMsg.innerText = 'Server error. Try again.';
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
